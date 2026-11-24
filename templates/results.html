@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Results - Car Fuel Cost Comparison</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Results</h1>
+
+    <p>{{ results.annual_miles }} miles per year at ${{ "%.2f"|format(results.fuel_price) }} per gallon</p>
+
+    <table>
+        <tr>
+            <th></th>
+            <th>{{ vehicle1.year }} {{ vehicle1.make }} {{ vehicle1.model }}</th>
+            <th>{{ vehicle2.year }} {{ vehicle2.make }} {{ vehicle2.model }}</th>
+        </tr>
+        <tr>
+            <td>Combined MPG</td>
+            <td>{{ vehicle1.mpg_combined }}</td>
+            <td>{{ vehicle2.mpg_combined }}</td>
+        </tr>
+        <tr>
+            <td>Monthly fuel cost</td>
+            <td>${{ "%.2f"|format(results.vehicle1_monthly_cost) }}</td>
+            <td>${{ "%.2f"|format(results.vehicle2_monthly_cost) }}</td>
+        </tr>
+        <tr>
+            <td>Yearly fuel cost</td>
+            <td>${{ "%.2f"|format(results.vehicle1_annual_cost) }}</td>
+            <td>${{ "%.2f"|format(results.vehicle2_annual_cost) }}</td>
+        </tr>
+    </table>
+
+    <p>
+        {% if results.cheaper == "vehicle1" %}
+            The {{ vehicle1.make }} {{ vehicle1.model }} saves you
+        {% else %}
+            The {{ vehicle2.make }} {{ vehicle2.model }} saves you
+        {% endif %}
+        ${{ "%.2f"|format(results.annual_savings) }} per year ({{ results.percent_savings }}%).
+    </p>
+
+    <!-- TODO: show the Matplotlib graph here -->
+    <div class="graph">Graph goes here</div>
+
+    <!-- TODO: save comparison button -->
+    <p><a href="{{ url_for('index') }}">Compare other cars</a></p>
+</body>
+</html>

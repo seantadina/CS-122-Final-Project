@@ -1,0 +1,77 @@
+"""
+Data collection and storage (FuelEconomy.gov API + CSV).
+
+Shared vehicle format
+---------------------
+Every function that returns a vehicle returns a dictionary like this,
+and analysis.py / visualization.py expect the same keys:
+
+    {
+        "id": 12345,                      # FuelEconomy.gov vehicle id (int)
+        "year": 2023,                     # int
+        "make": "Toyota",                 # str
+        "model": "Camry",                 # str
+        "option": "Auto (S8)",            # str, the configuration
+        "mpg_combined": 32.0,             # float
+        "fuel_type": "Regular Gasoline",  # str
+    }
+
+Fuel prices are returned as a dictionary of price per gallon:
+
+    {"Regular Gasoline": 3.50, "Midgrade Gasoline": 4.00, "Premium Gasoline": 4.50}
+
+Saved comparison format (one row per comparison in the CSV)
+-----------------------------------------------------------
+    {
+        "vehicle1": <vehicle dictionary>,
+        "vehicle2": <vehicle dictionary>,
+        "annual_miles": 12000,
+        "fuel_price": 3.50,
+    }
+"""
+
+import csv
+import requests
+
+BASE_URL = "https://www.fueleconomy.gov/ws/rest"
+COMPARISONS_FILE = "data/comparisons.csv"
+
+
+def get_years():
+    """Return a list of model years."""
+    pass
+
+
+def get_makes(year):
+    """Return a list of makes for the given year."""
+    pass
+
+
+def get_models(year, make):
+    """Return a list of models for the given year and make."""
+    pass
+
+
+def get_options(year, make, model):
+    """Return a list of (vehicle_id, option_text) for the given car."""
+    pass
+
+
+def get_vehicle(vehicle_id):
+    """Return a vehicle dictionary (see format above) for the given id."""
+    pass
+
+
+def get_fuel_prices():
+    """Return the current fuel prices (see format above)."""
+    pass
+
+
+def save_comparison(vehicle1, vehicle2, annual_miles, fuel_price):
+    """Save a comparison to the CSV file."""
+    pass
+
+
+def load_comparisons():
+    """Return a list of saved comparisons (see format above)."""
+    pass

@@ -13,10 +13,10 @@ Our project will be a Python application that compares the estimated fuel costs 
 
 ### Interface Plan (Tentative)
 
-- We plan to use Python's Tkinter library to create a GUI with two windows. 
-- The main window will allow users to select the two cars they want to compare by using dropdowns where they select the year, make, model, and configuration, then they enter their expected annual mileage. 
+- We will use Flask to build a web interface with two pages (`index.html` and `results.html`).
+- The main page will allow users to select the two cars they want to compare by using dropdowns where they select the year, make, model, and configuration, then they enter their expected annual mileage. 
 - Fuel prices will be retrieved automatically from the API but sometimes prices vary per location so the user can optionally manually adjust the fuel price.  
-- The results window will then display each estomated monthly and yearly fuel costs, potential savings, and a comparison graph. Users can save these results to view them again later.
+- The results page will then display each estimated monthly and yearly fuel costs, potential savings, and a comparison graph. Users can save these results to view them again later.
 
 
 ### Data Collection and Storage Plan — Sean Tadina
@@ -48,15 +48,19 @@ CS-122-Final-Project/
 │   ├── graphs/
 │   │   └── fuel_cost_comparison.png
 │   └── comparison_results.csv
+├── templates/
+│   ├── index.html
+│   └── results.html
+├── static/
+│   └── style.css
 ├── README.md
 ├── .gitignore
 ├── LICENSE
 ├── requirements.txt
-├── main.py
-├── main_window.py
+├── app.py
 ├── data_collection.py
 ├── analysis.py
-└── results_window.py
+└── visualization.py
 ```
 
 Branches:
@@ -75,3 +79,12 @@ main
 4. Add fuel cost calculations and the comparison graph.
 5. Connect the components and test different vehicles and inputs.
 6. Update the README with installation instructions and possible future improvements.
+
+## Running the App
+
+```bash
+pip install -r requirements.txt
+python app.py
+```
+
+Then open http://127.0.0.1:5000 in a browser.

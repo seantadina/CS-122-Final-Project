@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Car Fuel Cost Comparison</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Car Fuel Cost Comparison</h1>
+
+    <form action="{{ url_for('results') }}" method="post">
+        <div class="cars">
+            <fieldset>
+                <legend>Car 1</legend>
+                <label>Year
+                    <select name="year1"><option value="">Select year</option></select>
+                </label>
+                <label>Make
+                    <select name="make1"><option value="">Select make</option></select>
+                </label>
+                <label>Model
+                    <select name="model1"><option value="">Select model</option></select>
+                </label>
+                <label>Configuration
+                    <select name="vehicle1_id"><option value="">Select configuration</option></select>
+                </label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Car 2</legend>
+                <label>Year
+                    <select name="year2"><option value="">Select year</option></select>
+                </label>
+                <label>Make
+                    <select name="make2"><option value="">Select make</option></select>
+                </label>
+                <label>Model
+                    <select name="model2"><option value="">Select model</option></select>
+                </label>
+                <label>Configuration
+                    <select name="vehicle2_id"><option value="">Select configuration</option></select>
+                </label>
+            </fieldset>
+        </div>
+
+        <label>Expected annual mileage
+            <input type="number" name="annual_miles" min="1" value="12000" required>
+        </label>
+
+        <label>Fuel price per gallon (optional)
+            <input type="number" name="fuel_price" min="0" step="0.01" placeholder="Leave blank to use current price">
+        </label>
+
+        <button type="submit">Compare</button>
+    </form>
+</body>
+</html>

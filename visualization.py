@@ -27,7 +27,12 @@ def create_cost_graph(vehicle1, vehicle2, results, filename="fuel_cost_compariso
     costs = [results["vehicle1_annual_cost"], results["vehicle2_annual_cost"]]
 
     fig, ax = plt.subplots(figsize=(7, 5))
-    ax.bar(names, costs, color=["#4c72b0", "#dd8452"])
+    bars = ax.bar(names, costs, color=["#4c72b0", "#dd8452"])
+
+    for bar, cost in zip(bars, costs):
+        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height(),
+                f"${cost:,.2f}", ha="center", va="bottom")
+    ax.set_ylim(0, max(costs) * 1.15)
     fig.tight_layout()
 
     os.makedirs(GRAPH_FOLDER, exist_ok=True)

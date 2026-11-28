@@ -21,8 +21,8 @@ def create_cost_graph(vehicle1, vehicle2, results, filename="fuel_cost_compariso
     dictionary returned by analysis.compare_vehicles.
     """
     names = [
-        f"{vehicle1['make']} {vehicle1['model']}",
-        f"{vehicle2['make']} {vehicle2['model']}",
+        f"{vehicle1['year']} {vehicle1['make']} {vehicle1['model']}\n({vehicle1['mpg_combined']} MPG)",
+        f"{vehicle2['year']} {vehicle2['make']} {vehicle2['model']}\n({vehicle2['mpg_combined']} MPG)",
     ]
     costs = [results["vehicle1_annual_cost"], results["vehicle2_annual_cost"]]
 
@@ -33,6 +33,10 @@ def create_cost_graph(vehicle1, vehicle2, results, filename="fuel_cost_compariso
         ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height(),
                 f"${cost:,.2f}", ha="center", va="bottom")
     ax.set_ylim(0, max(costs) * 1.15)
+
+    ax.set_title(f"Annual Fuel Cost ({results['annual_miles']:,} mi/yr at "
+                 f"${results['fuel_price']:.2f}/gal)")
+    ax.set_ylabel("Annual Fuel Cost ($)")
     fig.tight_layout()
 
     os.makedirs(GRAPH_FOLDER, exist_ok=True)

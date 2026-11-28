@@ -13,7 +13,7 @@ def calculate_annual_cost(mpg, annual_miles, fuel_price):
 
 def calculate_monthly_cost(mpg, annual_miles, fuel_price):
     """Return the estimated monthly fuel cost in dollars."""
-    pass
+    return round(calculate_annual_cost(mpg, annual_miles, fuel_price) / 12, 2)
 
 
 def calculate_savings(cost1, cost2):

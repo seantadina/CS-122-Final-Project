@@ -7,7 +7,8 @@ Uses the shared vehicle format described in data_collection.py.
 
 def calculate_annual_cost(mpg, annual_miles, fuel_price):
     """Return the estimated yearly fuel cost in dollars."""
-    pass
+    gallons = annual_miles / mpg
+    return round(gallons * fuel_price, 2)
 
 
 def calculate_monthly_cost(mpg, annual_miles, fuel_price):

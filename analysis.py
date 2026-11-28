@@ -18,7 +18,12 @@ def calculate_monthly_cost(mpg, annual_miles, fuel_price):
 
 def calculate_savings(cost1, cost2):
     """Return (dollar_savings, percent_savings) between two annual costs."""
-    pass
+    savings = abs(cost1 - cost2)
+    higher = max(cost1, cost2)
+    if higher == 0:
+        return 0.0, 0.0
+    percent = savings / higher * 100
+    return round(savings, 2), round(percent, 1)
 
 
 def compare_vehicles(vehicle1, vehicle2, annual_miles, fuel_price):

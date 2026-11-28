@@ -42,4 +42,28 @@ def compare_vehicles(vehicle1, vehicle2, annual_miles, fuel_price):
             "percent_savings": 9.4,
         }
     """
-    pass
+    mpg1 = vehicle1["mpg_combined"]
+    mpg2 = vehicle2["mpg_combined"]
+
+    annual1 = calculate_annual_cost(mpg1, annual_miles, fuel_price)
+    annual2 = calculate_annual_cost(mpg2, annual_miles, fuel_price)
+    savings, percent = calculate_savings(annual1, annual2)
+
+    if annual1 < annual2:
+        cheaper = "vehicle1"
+    elif annual2 < annual1:
+        cheaper = "vehicle2"
+    else:
+        cheaper = "tie"
+
+    return {
+        "annual_miles": annual_miles,
+        "fuel_price": fuel_price,
+        "vehicle1_annual_cost": annual1,
+        "vehicle1_monthly_cost": calculate_monthly_cost(mpg1, annual_miles, fuel_price),
+        "vehicle2_annual_cost": annual2,
+        "vehicle2_monthly_cost": calculate_monthly_cost(mpg2, annual_miles, fuel_price),
+        "cheaper": cheaper,
+        "annual_savings": savings,
+        "percent_savings": percent,
+    }

@@ -23,7 +23,12 @@ async function loadMenu(menu, name, url) {
 
         placeholder.text = choices.length ? `Select ${name}` : `No ${name}s available`;
         for (const choice of choices) {
-            menu.add(new Option(choice, choice));
+            if (Array.isArray(choice)) {
+                const [vehicleId, optionText] = choice;
+                menu.add(new Option(optionText, vehicleId));
+            } else {
+                menu.add(new Option(choice, choice));
+            }
         }
         menu.disabled = choices.length === 0;
     } catch {
@@ -35,9 +40,11 @@ function connectVehicleMenus(carNumber) {
     const yearMenu = document.querySelector(`[name="year${carNumber}"]`);
     const makeMenu = document.querySelector(`[name="make${carNumber}"]`);
     const modelMenu = document.querySelector(`[name="model${carNumber}"]`);
+    const configurationMenu = document.querySelector(`[name="vehicle${carNumber}_id"]`);
 
     yearMenu.addEventListener("change", () => {
         resetMenu(modelMenu, "model");
+        resetMenu(configurationMenu, "configuration");
         const year = yearMenu.value;
         if (year) {
             loadMenu(makeMenu, "make", `/makes/${year}`);
@@ -47,12 +54,23 @@ function connectVehicleMenus(carNumber) {
     });
 
     makeMenu.addEventListener("change", () => {
+        resetMenu(configurationMenu, "configuration");
         const make = makeMenu.value;
         if (make) {
             const params = new URLSearchParams({ make });
             loadMenu(modelMenu, "model", `/models/${yearMenu.value}?${params}`);
         } else {
             resetMenu(modelMenu, "model");
+        }
+    });
+
+    modelMenu.addEventListener("change", () => {
+        const model = modelMenu.value;
+        if (model) {
+            const params = new URLSearchParams({ make: makeMenu.value, model });
+            loadMenu(configurationMenu, "configuration", `/configurations/${yearMenu.value}?${params}`);
+        } else {
+            resetMenu(configurationMenu, "configuration");
         }
     });
 }

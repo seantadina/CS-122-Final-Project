@@ -76,7 +76,14 @@ def get_models(year, make):
 
 def get_options(year, make, model):
     """Return a list of (vehicle_id, option_text) for the given car."""
-    pass
+    params = {"year": year, "make": make, "model": model}
+    options = []
+    for item in _get_vehicle_menu("options", params):
+        vehicle_id = int(item.findtext("value"))
+        option_text = item.findtext("text")
+        options.append((vehicle_id, option_text))
+
+    return options
 
 
 def get_vehicle(vehicle_id):

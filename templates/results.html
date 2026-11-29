@@ -9,7 +9,7 @@
     <h1>Results</h1>
     <p class="subtitle">
         {{ "{:,}".format(results.annual_miles) }} miles per year
-        {% if manual_price %}at your price of ${{ "%.2f"|format(manual_price|float) }} per gallon{% else %}using current gas prices{% endif %}
+        {% if manual_price %}at your price of ${{ "%.2f"|format(manual_price|float) }} per gallon{% else %}using current fuel prices{% endif %}
     </p>
 
     <p class="savings">
@@ -35,13 +35,19 @@
         </tr>
         <tr>
             <td>Fuel price</td>
-            <td>${{ "%.2f"|format(results.vehicle1_fuel_price) }}/gal</td>
-            <td>${{ "%.2f"|format(results.vehicle2_fuel_price) }}/gal</td>
+            {% for car, price in [(vehicle1, results.vehicle1_fuel_price), (vehicle2, results.vehicle2_fuel_price)] %}
+                {% if car.fuel_type == "Electricity" %}
+                    <td>${{ "%.2f"|format(price / kwh_per_gallon) }}/kWh</td>
+                {% else %}
+                    <td>${{ "%.2f"|format(price) }}/gal</td>
+                {% endif %}
+            {% endfor %}
         </tr>
         <tr>
             <td>Combined MPG</td>
-            <td>{{ vehicle1.mpg_combined }}</td>
-            <td>{{ vehicle2.mpg_combined }}</td>
+            {% for car in [vehicle1, vehicle2] %}
+                <td>{{ car.mpg_combined }}{% if car.fuel_type == "Electricity" %} MPGe{% endif %}</td>
+            {% endfor %}
         </tr>
         <tr>
             <td>Monthly fuel cost</td>

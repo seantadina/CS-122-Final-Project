@@ -20,10 +20,11 @@ def create_cost_graph(vehicle1, vehicle2, results, filename="fuel_cost_compariso
     vehicle1 / vehicle2 are vehicle dictionaries and results is the
     dictionary returned by analysis.compare_vehicles.
     """
-    names = [
-        f"{vehicle1['year']} {vehicle1['make']} {vehicle1['model']}\n({vehicle1['mpg_combined']} MPG)",
-        f"{vehicle2['year']} {vehicle2['make']} {vehicle2['model']}\n({vehicle2['mpg_combined']} MPG)",
-    ]
+    names = []
+    for vehicle in (vehicle1, vehicle2):
+        unit = "MPGe" if vehicle["fuel_type"] == "Electricity" else "MPG"
+        names.append(f"{vehicle['year']} {vehicle['make']} {vehicle['model']}\n"
+                     f"({vehicle['mpg_combined']} {unit})")
     costs = [results["vehicle1_annual_cost"], results["vehicle2_annual_cost"]]
 
     fig, ax = plt.subplots(figsize=(7, 5))

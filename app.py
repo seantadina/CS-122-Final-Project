@@ -1,4 +1,7 @@
+from xml.etree.ElementTree import ParseError
+
 from flask import Flask, render_template, request, redirect, url_for
+from requests.exceptions import RequestException
 
 import data_collection
 import analysis
@@ -43,7 +46,12 @@ SAMPLE_RESULTS = {
 
 @app.route("/")
 def index():
-    return render_template("index.html")
+    try:
+        years = data_collection.get_years()
+    except (RequestException, ParseError):
+        years = []
+
+    return render_template("index.html", years=years)
 
 
 @app.route("/results", methods=["POST"])
@@ -64,7 +72,7 @@ def results():
 @app.route("/saved")
 def saved():
     # TODO (integration): load saved comparisons from the CSV file.
-    return render_template("index.html")
+    return index()
 
 
 if __name__ == "__main__":

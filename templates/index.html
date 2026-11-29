@@ -8,12 +8,21 @@
 <body>
     <h1>Car Fuel Cost Comparison</h1>
 
+    {% if not years %}
+        <p role="alert">Could not load vehicle years. Refresh the page to try again.</p>
+    {% endif %}
+
     <form action="{{ url_for('results') }}" method="post">
         <div class="cars">
             <fieldset>
                 <legend>Car 1</legend>
                 <label>Year
-                    <select name="year1"><option value="">Select year</option></select>
+                    <select name="year1">
+                        <option value="">Select year</option>
+                        {% for year in years %}
+                            <option value="{{ year }}">{{ year }}</option>
+                        {% endfor %}
+                    </select>
                 </label>
                 <label>Make
                     <select name="make1"><option value="">Select make</option></select>
@@ -29,7 +38,12 @@
             <fieldset>
                 <legend>Car 2</legend>
                 <label>Year
-                    <select name="year2"><option value="">Select year</option></select>
+                    <select name="year2">
+                        <option value="">Select year</option>
+                        {% for year in years %}
+                            <option value="{{ year }}">{{ year }}</option>
+                        {% endfor %}
+                    </select>
                 </label>
                 <label>Make
                     <select name="make2"><option value="">Select make</option></select>

@@ -31,6 +31,7 @@ Saved comparison format (one row per comparison in the CSV)
 """
 
 import csv
+from functools import lru_cache
 from pathlib import Path
 from threading import Lock
 from xml.etree import ElementTree
@@ -64,6 +65,7 @@ def _get_vehicle_menu(menu_name, params=None):
     return menu.findall("menuItem")
 
 
+@lru_cache
 def get_years():
     """Return the model years available from FuelEconomy.gov."""
     years = []
@@ -73,6 +75,7 @@ def get_years():
     return years
 
 
+@lru_cache
 def get_makes(year):
     """Return a list of makes for the given year."""
     makes = []
@@ -82,6 +85,7 @@ def get_makes(year):
     return makes
 
 
+@lru_cache
 def get_models(year, make):
     """Return a list of models for the given year and make."""
     models = []
@@ -91,6 +95,7 @@ def get_models(year, make):
     return models
 
 
+@lru_cache
 def get_options(year, make, model):
     """Return a list of (vehicle_id, option_text) for the given car."""
     params = {"year": year, "make": make, "model": model}
@@ -103,6 +108,7 @@ def get_options(year, make, model):
     return options
 
 
+@lru_cache
 def get_vehicle(vehicle_id):
     """Return a vehicle dictionary (see format above) for the given id."""
     vehicle_id = int(vehicle_id)

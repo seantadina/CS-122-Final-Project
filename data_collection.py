@@ -31,6 +31,8 @@ Saved comparison format (one row per comparison in the CSV)
 """
 
 import csv
+from xml.etree import ElementTree
+
 import requests
 
 BASE_URL = "https://www.fueleconomy.gov/ws/rest"
@@ -38,8 +40,16 @@ COMPARISONS_FILE = "data/comparisons.csv"
 
 
 def get_years():
-    """Return a list of model years."""
-    pass
+    """Return the model years available from FuelEconomy.gov."""
+    response = requests.get(f"{BASE_URL}/vehicle/menu/year", timeout=10)
+    response.raise_for_status()
+
+    menu = ElementTree.fromstring(response.content)
+    years = []
+    for value in menu.findall("menuItem/value"):
+        years.append(int(value.text))
+
+    return years
 
 
 def get_makes(year):

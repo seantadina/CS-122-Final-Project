@@ -31,47 +31,144 @@ Saved comparison format (one row per comparison in the CSV)
 """
 
 import csv
+from pathlib import Path
+from threading import Lock
+from xml.etree import ElementTree
+
 import requests
 
 BASE_URL = "https://www.fueleconomy.gov/ws/rest"
-COMPARISONS_FILE = "data/comparisons.csv"
+COMPARISONS_FILE = Path(__file__).resolve().parent / "data" / "comparisons.csv"
+VEHICLE_FIELDS = ("id", "year", "make", "model", "option", "mpg_combined", "fuel_type")
+COMPARISON_COLUMNS = (
+    [f"vehicle1_{field}" for field in VEHICLE_FIELDS]
+    + [f"vehicle2_{field}" for field in VEHICLE_FIELDS]
+    + ["annual_miles", "fuel_price"]
+)
+COMPARISONS_LOCK = Lock()
+
+
+def _get_xml(path, params=None):
+    response = requests.get(f"{BASE_URL}/{path}", params=params, timeout=10)
+    response.raise_for_status()
+    return ElementTree.fromstring(response.content)
+
+
+def _get_vehicle_menu(menu_name, params=None):
+    menu = _get_xml(f"vehicle/menu/{menu_name}", params)
+    return menu.findall("menuItem")
 
 
 def get_years():
-    """Return a list of model years."""
-    pass
+    """Return the model years available from FuelEconomy.gov."""
+    years = []
+    for item in _get_vehicle_menu("year"):
+        years.append(int(item.findtext("value")))
+
+    return years
 
 
 def get_makes(year):
     """Return a list of makes for the given year."""
-    pass
+    makes = []
+    for item in _get_vehicle_menu("make", {"year": year}):
+        makes.append(item.findtext("value"))
+
+    return makes
 
 
 def get_models(year, make):
     """Return a list of models for the given year and make."""
-    pass
+    models = []
+    for item in _get_vehicle_menu("model", {"year": year, "make": make}):
+        models.append(item.findtext("value"))
+
+    return models
 
 
 def get_options(year, make, model):
     """Return a list of (vehicle_id, option_text) for the given car."""
-    pass
+    params = {"year": year, "make": make, "model": model}
+    options = []
+    for item in _get_vehicle_menu("options", params):
+        vehicle_id = int(item.findtext("value"))
+        option_text = item.findtext("text")
+        options.append((vehicle_id, option_text))
+
+    return options
 
 
 def get_vehicle(vehicle_id):
     """Return a vehicle dictionary (see format above) for the given id."""
-    pass
+    vehicle_id = int(vehicle_id)
+    record = _get_xml(f"vehicle/{vehicle_id}")
+
+    return {
+        "id": int(record.findtext("id")),
+        "year": int(record.findtext("year")),
+        "make": record.findtext("make"),
+        "model": record.findtext("model"),
+        "option": record.findtext("trany", ""),
+        "mpg_combined": float(record.findtext("comb08")),
+        "fuel_type": record.findtext("fuelType1"),
+    }
 
 
 def get_fuel_prices():
-    """Return the current fuel prices (see format above)."""
-    pass
+    """Return current gasoline prices in dollars per gallon."""
+    prices = _get_xml("fuelprices")
+
+    return {
+        "Regular Gasoline": float(prices.findtext("regular")),
+        "Midgrade Gasoline": float(prices.findtext("midgrade")),
+        "Premium Gasoline": float(prices.findtext("premium")),
+    }
 
 
 def save_comparison(vehicle1, vehicle2, annual_miles, fuel_price):
     """Save a comparison to the CSV file."""
-    pass
+    row = {"annual_miles": int(annual_miles), "fuel_price": float(fuel_price)}
+    for name, vehicle in (("vehicle1", vehicle1), ("vehicle2", vehicle2)):
+        for field in VEHICLE_FIELDS:
+            row[f"{name}_{field}"] = vehicle[field]
+
+    path = Path(COMPARISONS_FILE)
+    with COMPARISONS_LOCK:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", newline="", encoding="utf-8") as csv_file:
+            writer = csv.DictWriter(csv_file, fieldnames=COMPARISON_COLUMNS)
+            if csv_file.tell() == 0:
+                writer.writeheader()
+            writer.writerow(row)
+
+
+def _read_saved_vehicle(row, name):
+    vehicle = {}
+    for field in VEHICLE_FIELDS:
+        vehicle[field] = row[f"{name}_{field}"]
+
+    vehicle["id"] = int(vehicle["id"])
+    vehicle["year"] = int(vehicle["year"])
+    vehicle["mpg_combined"] = float(vehicle["mpg_combined"])
+    return vehicle
 
 
 def load_comparisons():
     """Return a list of saved comparisons (see format above)."""
-    pass
+    path = Path(COMPARISONS_FILE)
+    comparisons = []
+    with COMPARISONS_LOCK:
+        if not path.exists():
+            return comparisons
+
+        with path.open(newline="", encoding="utf-8") as csv_file:
+            for row in csv.DictReader(csv_file):
+                comparison = {
+                    "vehicle1": _read_saved_vehicle(row, "vehicle1"),
+                    "vehicle2": _read_saved_vehicle(row, "vehicle2"),
+                    "annual_miles": int(row["annual_miles"]),
+                    "fuel_price": float(row["fuel_price"]),
+                }
+                comparisons.append(comparison)
+
+    return comparisons

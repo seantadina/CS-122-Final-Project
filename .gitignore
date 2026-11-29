@@ -218,3 +218,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Saved comparisons created by the app
+/data/comparisons.csv

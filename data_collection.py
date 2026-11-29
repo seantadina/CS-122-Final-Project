@@ -16,9 +16,11 @@ and analysis.py / visualization.py expect the same keys:
         "fuel_type": "Regular Gasoline",  # str
     }
 
-Fuel prices are returned as a dictionary of price per gallon:
+Fuel prices are returned as a dictionary of price per gallon
+(electricity is price per kWh):
 
-    {"Regular Gasoline": 3.50, "Midgrade Gasoline": 4.00, "Premium Gasoline": 4.50}
+    {"Regular Gasoline": 3.50, "Midgrade Gasoline": 4.00, "Premium Gasoline": 4.50,
+     "Diesel": 5.70, "Electricity": 0.15}
 
 Saved comparison format (one row per comparison in the CSV)
 -----------------------------------------------------------
@@ -126,13 +128,15 @@ def get_vehicle(vehicle_id):
 
 
 def get_fuel_prices():
-    """Return current gasoline prices in dollars per gallon."""
+    """Return current fuel prices (dollars per gallon, electricity per kWh)."""
     prices = _get_xml("fuelprices")
 
     return {
         "Regular Gasoline": float(prices.findtext("regular")),
         "Midgrade Gasoline": float(prices.findtext("midgrade")),
         "Premium Gasoline": float(prices.findtext("premium")),
+        "Diesel": float(prices.findtext("diesel")),
+        "Electricity": float(prices.findtext("electric")),
     }
 
 

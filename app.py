@@ -91,7 +91,18 @@ def graph(filename):
 
 @app.route("/save", methods=["POST"])
 def save():
-    # TODO (integration): save the comparison with data_collection.save_comparison.
+    try:
+        vehicle1 = data_collection.get_vehicle(request.form["vehicle1_id"])
+        vehicle2 = data_collection.get_vehicle(request.form["vehicle2_id"])
+    except (RequestException, ParseError):
+        return "Could not save the comparison. Go back and try again.", 502
+
+    data_collection.save_comparison(
+        vehicle1,
+        vehicle2,
+        request.form["annual_miles"],
+        request.form["fuel_price"],
+    )
     return redirect(url_for("saved"))
 
 

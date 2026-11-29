@@ -39,22 +39,30 @@ BASE_URL = "https://www.fueleconomy.gov/ws/rest"
 COMPARISONS_FILE = "data/comparisons.csv"
 
 
+def _get_vehicle_menu(menu_name, params=None):
+    response = requests.get(
+        f"{BASE_URL}/vehicle/menu/{menu_name}", params=params, timeout=10
+    )
+    response.raise_for_status()
+    return ElementTree.fromstring(response.content).findall("menuItem")
+
+
 def get_years():
     """Return the model years available from FuelEconomy.gov."""
-    response = requests.get(f"{BASE_URL}/vehicle/menu/year", timeout=10)
-    response.raise_for_status()
-
-    menu = ElementTree.fromstring(response.content)
     years = []
-    for value in menu.findall("menuItem/value"):
-        years.append(int(value.text))
+    for item in _get_vehicle_menu("year"):
+        years.append(int(item.findtext("value")))
 
     return years
 
 
 def get_makes(year):
     """Return a list of makes for the given year."""
-    pass
+    makes = []
+    for item in _get_vehicle_menu("make", {"year": year}):
+        makes.append(item.findtext("value"))
+
+    return makes
 
 
 def get_models(year, make):

@@ -1,6 +1,6 @@
 from xml.etree.ElementTree import ParseError
 
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, jsonify, render_template, request, redirect, url_for
 from requests.exceptions import RequestException
 
 import data_collection
@@ -52,6 +52,14 @@ def index():
         years = []
 
     return render_template("index.html", years=years)
+
+
+@app.route("/makes/<int:year>")
+def makes(year):
+    try:
+        return jsonify(data_collection.get_makes(year))
+    except (RequestException, ParseError):
+        return jsonify({"error": "Could not load vehicle makes."}), 502
 
 
 @app.route("/results", methods=["POST"])

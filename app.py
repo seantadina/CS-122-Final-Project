@@ -53,6 +53,11 @@ def configurations(year):
         return jsonify({"error": "Could not load vehicle configurations."}), 502
 
 
+def fuel_price_for(vehicle, prices):
+    """Return the price for the car's fuel type (regular, midgrade, or premium)."""
+    return prices.get(vehicle["fuel_type"], prices["Regular Gasoline"])
+
+
 @app.route("/results", methods=["POST"])
 def results():
     vehicle1_id = request.form.get("vehicle1_id")
@@ -61,19 +66,21 @@ def results():
         return redirect(url_for("index"))
 
     annual_miles = int(request.form.get("annual_miles"))
-    fuel_price = request.form.get("fuel_price")
+    manual_price = request.form.get("fuel_price", "")
 
     try:
         vehicle1 = data_collection.get_vehicle(vehicle1_id)
         vehicle2 = data_collection.get_vehicle(vehicle2_id)
-        if fuel_price:
-            fuel_price = float(fuel_price)
+        if manual_price:
+            price1 = price2 = float(manual_price)
         else:
-            fuel_price = data_collection.get_fuel_prices()["Regular Gasoline"]
+            prices = data_collection.get_fuel_prices()
+            price1 = fuel_price_for(vehicle1, prices)
+            price2 = fuel_price_for(vehicle2, prices)
     except (RequestException, ParseError):
         return "Could not load vehicle data. Go back and try again.", 502
 
-    results = analysis.compare_vehicles(vehicle1, vehicle2, annual_miles, fuel_price)
+    results = analysis.compare_vehicles(vehicle1, vehicle2, annual_miles, price1, price2)
     visualization.create_cost_graph(vehicle1, vehicle2, results)
 
     return render_template(
@@ -81,6 +88,7 @@ def results():
         vehicle1=vehicle1,
         vehicle2=vehicle2,
         results=results,
+        manual_price=manual_price,
     )
 
 

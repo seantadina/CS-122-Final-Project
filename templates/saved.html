@@ -19,6 +19,7 @@
                     <th scope="col">Car 2</th>
                     <th scope="col">Annual mileage</th>
                     <th scope="col">Price per gallon</th>
+                    <th scope="col"></th>
                 </tr>
             </thead>
             <tbody>
@@ -32,7 +33,16 @@
                             </td>
                         {% endfor %}
                         <td>{{ "{:,}".format(comparison.annual_miles) }}</td>
-                        <td>${{ "%.2f"|format(comparison.fuel_price) }}</td>
+                        <td>{% if comparison.fuel_price %}${{ "%.2f"|format(comparison.fuel_price) }}{% else %}Current prices{% endif %}</td>
+                        <td>
+                            <form action="{{ url_for('results') }}" method="post">
+                                <input type="hidden" name="vehicle1_id" value="{{ comparison.vehicle1.id }}">
+                                <input type="hidden" name="vehicle2_id" value="{{ comparison.vehicle2.id }}">
+                                <input type="hidden" name="annual_miles" value="{{ comparison.annual_miles }}">
+                                <input type="hidden" name="fuel_price" value="{{ comparison.fuel_price or '' }}">
+                                <button type="submit">View</button>
+                            </form>
+                        </td>
                     </tr>
                 {% endfor %}
             </tbody>

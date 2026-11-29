@@ -106,8 +106,14 @@ def get_vehicle(vehicle_id):
 
 
 def get_fuel_prices():
-    """Return the current fuel prices (see format above)."""
-    pass
+    """Return current gasoline prices in dollars per gallon."""
+    prices = _get_xml("fuelprices")
+
+    return {
+        "Regular Gasoline": float(prices.findtext("regular")),
+        "Midgrade Gasoline": float(prices.findtext("midgrade")),
+        "Premium Gasoline": float(prices.findtext("premium")),
+    }
 
 
 def save_comparison(vehicle1, vehicle2, annual_miles, fuel_price):

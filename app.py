@@ -62,6 +62,18 @@ def makes(year):
         return jsonify({"error": "Could not load vehicle makes."}), 502
 
 
+@app.route("/models/<int:year>")
+def models(year):
+    make = request.args.get("make", "").strip()
+    if not make:
+        return jsonify({"error": "Select a make first."}), 400
+
+    try:
+        return jsonify(data_collection.get_models(year, make))
+    except (RequestException, ParseError):
+        return jsonify({"error": "Could not load vehicle models."}), 502
+
+
 @app.route("/results", methods=["POST"])
 def results():
     # TODO (integration): read the form values, call data_collection and

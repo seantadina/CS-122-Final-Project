@@ -67,7 +67,11 @@ def get_makes(year):
 
 def get_models(year, make):
     """Return a list of models for the given year and make."""
-    pass
+    models = []
+    for item in _get_vehicle_menu("model", {"year": year, "make": make}):
+        models.append(item.findtext("value"))
+
+    return models
 
 
 def get_options(year, make, model):

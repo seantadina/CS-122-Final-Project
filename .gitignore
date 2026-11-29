@@ -221,3 +221,4 @@ __marimo__/
 
 # Saved comparisons created by the app
 /data/comparisons.csv
+/outputs/graphs/*.png

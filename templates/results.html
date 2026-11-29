@@ -8,13 +8,18 @@
 <body>
     <h1>Results</h1>
 
-    <p>{{ results.annual_miles }} miles per year at ${{ "%.2f"|format(results.fuel_price) }} per gallon</p>
+    <p class="subtitle">{{ "{:,}".format(results.annual_miles) }} miles per year at ${{ "%.2f"|format(results.fuel_price) }} per gallon</p>
 
     <table>
         <tr>
             <th></th>
-            <th>{{ vehicle1.year }} {{ vehicle1.make }} {{ vehicle1.model }}</th>
-            <th>{{ vehicle2.year }} {{ vehicle2.make }} {{ vehicle2.model }}</th>
+            <th>{{ vehicle1.year }} {{ vehicle1.make }} {{ vehicle1.model }}<br><small>{{ vehicle1.option }}</small></th>
+            <th>{{ vehicle2.year }} {{ vehicle2.make }} {{ vehicle2.model }}<br><small>{{ vehicle2.option }}</small></th>
+        </tr>
+        <tr>
+            <td>Fuel type</td>
+            <td>{{ vehicle1.fuel_type }}</td>
+            <td>{{ vehicle2.fuel_type }}</td>
         </tr>
         <tr>
             <td>Combined MPG</td>
@@ -33,19 +38,25 @@
         </tr>
     </table>
 
-    <p>
-        {% if results.cheaper == "vehicle1" %}
-            The {{ vehicle1.make }} {{ vehicle1.model }} saves you
+    <p class="savings">
+        {% if results.cheaper == "tie" %}
+            Both cars cost the same to fuel.
         {% else %}
-            The {{ vehicle2.make }} {{ vehicle2.model }} saves you
+            {% set winner = vehicle1 if results.cheaper == "vehicle1" else vehicle2 %}
+            The {{ winner.make }} {{ winner.model }} saves you
+            <strong>${{ "%.2f"|format(results.annual_savings) }}</strong> per year ({{ results.percent_savings }}%).
         {% endif %}
-        ${{ "%.2f"|format(results.annual_savings) }} per year ({{ results.percent_savings }}%).
     </p>
 
-    <!-- TODO: show the Matplotlib graph here -->
-    <div class="graph">Graph goes here</div>
+    <img class="graph" src="{{ url_for('graph', filename='fuel_cost_comparison.png') }}" alt="Annual fuel cost comparison graph">
 
-    <!-- TODO: save comparison button -->
-    <p><a href="{{ url_for('index') }}">Compare other cars</a></p>
+    <form action="{{ url_for('save') }}" method="post">
+        <button type="submit">Save comparison</button>
+    </form>
+
+    <p>
+        <a href="{{ url_for('index') }}">Compare other cars</a> |
+        <a href="{{ url_for('saved') }}">Saved comparisons</a>
+    </p>
 </body>
 </html>

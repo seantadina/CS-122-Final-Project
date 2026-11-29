@@ -1,6 +1,6 @@
 from xml.etree.ElementTree import ParseError
 
-from flask import Flask, jsonify, render_template, request, redirect, url_for
+from flask import Flask, jsonify, render_template, request, redirect, url_for, send_from_directory
 from requests.exceptions import RequestException
 
 import data_collection
@@ -42,7 +42,6 @@ SAMPLE_RESULTS = {
     "annual_savings": 135.78,
     "percent_savings": 9.4,
 }
-
 
 @app.route("/")
 def index():
@@ -100,6 +99,17 @@ def results():
         vehicle2=SAMPLE_VEHICLE_2,
         results=SAMPLE_RESULTS,
     )
+
+
+@app.route("/graphs/<filename>")
+def graph(filename):
+    return send_from_directory(visualization.GRAPH_FOLDER, filename)
+
+
+@app.route("/save", methods=["POST"])
+def save():
+    # TODO (integration): save the comparison with data_collection.save_comparison.
+    return redirect(url_for("saved"))
 
 
 @app.route("/saved")

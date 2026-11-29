@@ -7,8 +7,17 @@
 </head>
 <body>
     <h1>Results</h1>
-
     <p class="subtitle">{{ "{:,}".format(results.annual_miles) }} miles per year at ${{ "%.2f"|format(results.fuel_price) }} per gallon</p>
+
+    <p class="savings">
+        {% if results.cheaper == "tie" %}
+            Both cars cost the same to fuel.
+        {% else %}
+            {% set winner = vehicle1 if results.cheaper == "vehicle1" else vehicle2 %}
+            The <strong>{{ winner.year }} {{ winner.make }} {{ winner.model }}</strong> saves you
+            <strong>${{ "{:,.2f}".format(results.annual_savings) }}</strong> per year ({{ results.percent_savings }}%).
+        {% endif %}
+    </p>
 
     <table>
         <tr>
@@ -28,39 +37,28 @@
         </tr>
         <tr>
             <td>Monthly fuel cost</td>
-            <td>${{ "%.2f"|format(results.vehicle1_monthly_cost) }}</td>
-            <td>${{ "%.2f"|format(results.vehicle2_monthly_cost) }}</td>
+            <td>${{ "{:,.2f}".format(results.vehicle1_monthly_cost) }}</td>
+            <td>${{ "{:,.2f}".format(results.vehicle2_monthly_cost) }}</td>
         </tr>
         <tr>
             <td>Yearly fuel cost</td>
-            <td>${{ "%.2f"|format(results.vehicle1_annual_cost) }}</td>
-            <td>${{ "%.2f"|format(results.vehicle2_annual_cost) }}</td>
+            <td><strong>${{ "{:,.2f}".format(results.vehicle1_annual_cost) }}</strong></td>
+            <td><strong>${{ "{:,.2f}".format(results.vehicle2_annual_cost) }}</strong></td>
         </tr>
     </table>
 
-    <p class="savings">
-        {% if results.cheaper == "tie" %}
-            Both cars cost the same to fuel.
-        {% else %}
-            {% set winner = vehicle1 if results.cheaper == "vehicle1" else vehicle2 %}
-            The {{ winner.make }} {{ winner.model }} saves you
-            <strong>${{ "%.2f"|format(results.annual_savings) }}</strong> per year ({{ results.percent_savings }}%).
-        {% endif %}
-    </p>
-
     <img class="graph" src="{{ url_for('graph', filename='fuel_cost_comparison.png') }}" alt="Annual fuel cost comparison graph">
 
-    <form action="{{ url_for('save') }}" method="post">
-        <input type="hidden" name="vehicle1_id" value="{{ vehicle1.id }}">
-        <input type="hidden" name="vehicle2_id" value="{{ vehicle2.id }}">
-        <input type="hidden" name="annual_miles" value="{{ results.annual_miles }}">
-        <input type="hidden" name="fuel_price" value="{{ results.fuel_price }}">
-        <button type="submit">Save comparison</button>
-    </form>
-
-    <p>
-        <a href="{{ url_for('index') }}">Compare other cars</a> |
+    <div class="actions">
+        <form action="{{ url_for('save') }}" method="post">
+            <input type="hidden" name="vehicle1_id" value="{{ vehicle1.id }}">
+            <input type="hidden" name="vehicle2_id" value="{{ vehicle2.id }}">
+            <input type="hidden" name="annual_miles" value="{{ results.annual_miles }}">
+            <input type="hidden" name="fuel_price" value="{{ results.fuel_price }}">
+            <button type="submit">Save comparison</button>
+        </form>
+        <a href="{{ url_for('index') }}">Compare other cars</a>
         <a href="{{ url_for('saved') }}">Saved comparisons</a>
-    </p>
+    </div>
 </body>
 </html>

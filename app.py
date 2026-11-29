@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, send_from_directory
 
 import data_collection
 import analysis
@@ -59,6 +59,11 @@ def results():
         vehicle2=SAMPLE_VEHICLE_2,
         results=SAMPLE_RESULTS,
     )
+
+
+@app.route("/graphs/<filename>")
+def graph(filename):
+    return send_from_directory(visualization.GRAPH_FOLDER, filename)
 
 
 @app.route("/saved")

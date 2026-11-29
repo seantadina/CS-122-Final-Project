@@ -48,8 +48,7 @@
         {% endif %}
     </p>
 
-    <!-- TODO: show the Matplotlib graph here -->
-    <div class="graph">Graph goes here</div>
+    <img class="graph" src="{{ url_for('graph', filename='fuel_cost_comparison.png') }}" alt="Annual fuel cost comparison graph">
 
     <!-- TODO: save comparison button -->
     <p><a href="{{ url_for('index') }}">Compare other cars</a></p>

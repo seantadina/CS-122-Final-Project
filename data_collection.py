@@ -39,12 +39,15 @@ BASE_URL = "https://www.fueleconomy.gov/ws/rest"
 COMPARISONS_FILE = "data/comparisons.csv"
 
 
-def _get_vehicle_menu(menu_name, params=None):
-    response = requests.get(
-        f"{BASE_URL}/vehicle/menu/{menu_name}", params=params, timeout=10
-    )
+def _get_xml(path, params=None):
+    response = requests.get(f"{BASE_URL}/{path}", params=params, timeout=10)
     response.raise_for_status()
-    return ElementTree.fromstring(response.content).findall("menuItem")
+    return ElementTree.fromstring(response.content)
+
+
+def _get_vehicle_menu(menu_name, params=None):
+    menu = _get_xml(f"vehicle/menu/{menu_name}", params)
+    return menu.findall("menuItem")
 
 
 def get_years():
@@ -88,7 +91,18 @@ def get_options(year, make, model):
 
 def get_vehicle(vehicle_id):
     """Return a vehicle dictionary (see format above) for the given id."""
-    pass
+    vehicle_id = int(vehicle_id)
+    record = _get_xml(f"vehicle/{vehicle_id}")
+
+    return {
+        "id": int(record.findtext("id")),
+        "year": int(record.findtext("year")),
+        "make": record.findtext("make"),
+        "model": record.findtext("model"),
+        "option": record.findtext("trany", ""),
+        "mpg_combined": float(record.findtext("comb08")),
+        "fuel_type": record.findtext("fuelType1"),
+    }
 
 
 def get_fuel_prices():

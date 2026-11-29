@@ -80,11 +80,15 @@ main
 5. Connect the components and test different vehicles and inputs.
 6. Update the README with installation instructions and possible future improvements.
 
-## Running the App
+## Running the App on macOS
+
+The app was tested with Python 3.12. Open Terminal in the project folder and run the following commands.
 
 ```bash
-pip install -r requirements.txt
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 python app.py
 ```
 
-Then open http://127.0.0.1:5000 in a browser.
+Open [the app](http://127.0.0.1:5000) in a browser. The vehicle menus need an internet connection to reach FuelEconomy.gov. Press **Ctrl+C** in Terminal to stop the app.

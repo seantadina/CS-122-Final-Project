@@ -51,6 +51,10 @@
     <img class="graph" src="{{ url_for('graph', filename='fuel_cost_comparison.png') }}" alt="Annual fuel cost comparison graph">
 
     <form action="{{ url_for('save') }}" method="post">
+        <input type="hidden" name="vehicle1_id" value="{{ vehicle1.id }}">
+        <input type="hidden" name="vehicle2_id" value="{{ vehicle2.id }}">
+        <input type="hidden" name="annual_miles" value="{{ results.annual_miles }}">
+        <input type="hidden" name="fuel_price" value="{{ results.fuel_price }}">
         <button type="submit">Save comparison</button>
     </form>
 

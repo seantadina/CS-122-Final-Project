@@ -1,8 +1,18 @@
+html {
+    color-scheme: light;
+}
+
 body {
     font-family: Arial, sans-serif;
     max-width: 800px;
     margin: 2em auto;
     padding: 0 1em;
+    background: #f5f6f8;
+    color: #222;
+}
+
+a {
+    color: #3b5a8c;
 }
 
 .cars {
@@ -28,6 +38,7 @@ input {
 }
 
 table {
+    background: white;
     border-collapse: collapse;
     width: 100%;
     margin: 1em 0;
@@ -35,7 +46,7 @@ table {
 
 th,
 td {
-    border: 1px solid #ccc;
+    border: 1px solid #ddd;
     padding: 0.5em;
     text-align: left;
 }

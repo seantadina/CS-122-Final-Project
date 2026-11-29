@@ -36,6 +36,11 @@ from threading import Lock
 from xml.etree import ElementTree
 
 import requests
+import urllib3.util.connection
+
+# FuelEconomy.gov's IPv6 address can hang until the timeout on some networks,
+# which made every dropdown take ~10 seconds. Use IPv4 only.
+urllib3.util.connection.HAS_IPV6 = False
 
 BASE_URL = "https://www.fueleconomy.gov/ws/rest"
 COMPARISONS_FILE = Path(__file__).resolve().parent / "data" / "comparisons.csv"

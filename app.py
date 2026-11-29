@@ -40,6 +40,15 @@ SAMPLE_RESULTS = {
     "percent_savings": 9.4,
 }
 
+SAMPLE_SAVED = [
+    {
+        "vehicle1": SAMPLE_VEHICLE_1,
+        "vehicle2": SAMPLE_VEHICLE_2,
+        "annual_miles": 12000,
+        "fuel_price": 3.50,
+    },
+]
+
 
 @app.route("/")
 def index():
@@ -66,10 +75,16 @@ def graph(filename):
     return send_from_directory(visualization.GRAPH_FOLDER, filename)
 
 
+@app.route("/save", methods=["POST"])
+def save():
+    # TODO (integration): save the comparison with data_collection.save_comparison.
+    return redirect(url_for("saved"))
+
+
 @app.route("/saved")
 def saved():
     # TODO (integration): load saved comparisons from the CSV file.
-    return render_template("index.html")
+    return render_template("saved.html", comparisons=SAMPLE_SAVED)
 
 
 if __name__ == "__main__":

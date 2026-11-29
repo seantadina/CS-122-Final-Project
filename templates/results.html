@@ -50,7 +50,13 @@
 
     <img class="graph" src="{{ url_for('graph', filename='fuel_cost_comparison.png') }}" alt="Annual fuel cost comparison graph">
 
-    <!-- TODO: save comparison button -->
-    <p><a href="{{ url_for('index') }}">Compare other cars</a></p>
+    <form action="{{ url_for('save') }}" method="post">
+        <button type="submit">Save comparison</button>
+    </form>
+
+    <p>
+        <a href="{{ url_for('index') }}">Compare other cars</a> |
+        <a href="{{ url_for('saved') }}">Saved comparisons</a>
+    </p>
 </body>
 </html>

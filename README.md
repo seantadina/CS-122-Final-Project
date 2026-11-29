@@ -80,11 +80,47 @@ main
 5. Connect the components and test different vehicles and inputs.
 6. Update the README with installation instructions and possible future improvements.
 
+## Installation
+
+Requires Python 3.9 or newer and an internet connection (vehicle data and fuel prices come from FuelEconomy.gov).
+
+1. Clone the repository and go into the project folder:
+
+   ```bash
+   git clone https://github.com/seantadina/CS-122-Final-Project.git
+   cd CS-122-Final-Project
+   ```
+
+2. Create and activate a virtual environment:
+
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate        # macOS / Linux
+   .venv\Scripts\activate           # Windows
+   ```
+
+3. Install the required packages (Flask, requests, Matplotlib):
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
 ## Running the App
 
+With the virtual environment activated, start the app:
+
 ```bash
-pip install -r requirements.txt
 python app.py
 ```
 
 Then open http://127.0.0.1:5001 in a browser.
+
+To use the app:
+
+1. Choose the year, make, model, and configuration for both cars.
+2. Enter your expected annual mileage.
+3. Optionally enter a fuel price per gallon (otherwise the current regular gas price is used).
+4. Click **Compare** to see monthly and yearly fuel costs, savings, and a comparison graph.
+5. Click **Save comparison** to keep it, and view saved comparisons from the home page.
+
+Press `Ctrl+C` in the terminal to stop the app.

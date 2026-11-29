@@ -26,13 +26,15 @@ def calculate_savings(cost1, cost2):
     return round(savings, 2), round(percent, 1)
 
 
-def compare_vehicles(vehicle1, vehicle2, annual_miles, fuel_price):
+def compare_vehicles(vehicle1, vehicle2, annual_miles, fuel_price1, fuel_price2):
     """
-    Compare two vehicle dictionaries and return a results dictionary:
+    Compare two vehicle dictionaries and return a results dictionary.
+    Each car uses its own fuel price (e.g. regular vs premium):
 
         {
             "annual_miles": 12000,
-            "fuel_price": 3.50,
+            "vehicle1_fuel_price": 3.50,
+            "vehicle2_fuel_price": 3.50,
             "vehicle1_annual_cost": 1312.50,
             "vehicle1_monthly_cost": 109.38,
             "vehicle2_annual_cost": 1448.28,
@@ -45,8 +47,8 @@ def compare_vehicles(vehicle1, vehicle2, annual_miles, fuel_price):
     mpg1 = vehicle1["mpg_combined"]
     mpg2 = vehicle2["mpg_combined"]
 
-    annual1 = calculate_annual_cost(mpg1, annual_miles, fuel_price)
-    annual2 = calculate_annual_cost(mpg2, annual_miles, fuel_price)
+    annual1 = calculate_annual_cost(mpg1, annual_miles, fuel_price1)
+    annual2 = calculate_annual_cost(mpg2, annual_miles, fuel_price2)
     savings, percent = calculate_savings(annual1, annual2)
 
     if annual1 < annual2:
@@ -58,11 +60,12 @@ def compare_vehicles(vehicle1, vehicle2, annual_miles, fuel_price):
 
     return {
         "annual_miles": annual_miles,
-        "fuel_price": fuel_price,
+        "vehicle1_fuel_price": fuel_price1,
+        "vehicle2_fuel_price": fuel_price2,
         "vehicle1_annual_cost": annual1,
-        "vehicle1_monthly_cost": calculate_monthly_cost(mpg1, annual_miles, fuel_price),
+        "vehicle1_monthly_cost": calculate_monthly_cost(mpg1, annual_miles, fuel_price1),
         "vehicle2_annual_cost": annual2,
-        "vehicle2_monthly_cost": calculate_monthly_cost(mpg2, annual_miles, fuel_price),
+        "vehicle2_monthly_cost": calculate_monthly_cost(mpg2, annual_miles, fuel_price2),
         "cheaper": cheaper,
         "annual_savings": savings,
         "percent_savings": percent,

@@ -51,7 +51,7 @@ td {
     text-align: left;
 }
 
-td:first-child {
+.costs td:first-child {
     color: #555;
 }
 

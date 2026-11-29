@@ -104,8 +104,12 @@ def results():
 
 @app.route("/saved")
 def saved():
-    # TODO (integration): load saved comparisons from the CSV file.
-    return index()
+    try:
+        comparisons = data_collection.load_comparisons()
+    except (OSError, KeyError, TypeError, ValueError):
+        return render_template("saved.html", load_error=True), 500
+
+    return render_template("saved.html", comparisons=comparisons)
 
 
 if __name__ == "__main__":

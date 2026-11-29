@@ -57,8 +57,8 @@
             <input type="hidden" name="fuel_price" value="{{ results.fuel_price }}">
             <button type="submit">Save comparison</button>
         </form>
-        <a href="{{ url_for('index') }}">Compare other cars</a>
-        <a href="{{ url_for('saved') }}">Saved comparisons</a>
+        <a class="button-link" href="{{ url_for('index') }}">Compare other cars</a>
+        <a class="button-link" href="{{ url_for('saved') }}">Saved comparisons</a>
     </div>
 </body>
 </html>

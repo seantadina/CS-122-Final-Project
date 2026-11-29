@@ -66,7 +66,7 @@ td:first-child {
 .actions {
     display: flex;
     align-items: center;
-    gap: 1.5em;
+    gap: 0.75em;
     margin: 1.5em 0;
 }
 
@@ -85,20 +85,39 @@ th {
 }
 
 button {
+    font: inherit;
+    font-size: 0.9rem;
     padding: 0.6em 1.5em;
     background: #4c72b0;
     color: white;
-    border: none;
+    border: 1px solid #4c72b0;
     border-radius: 4px;
     cursor: pointer;
 }
 
 button:hover {
     background: #3b5a8c;
+    border-color: #3b5a8c;
 }
 
 .savings {
     background: #eef6ee;
     border-left: 4px solid #3a9a3a;
     padding: 0.75em 1em;
+}
+
+.button-link {
+    display: inline-block;
+    padding: 0.6em 1.5em;
+    background: #e4e7ec;
+    color: #222;
+    border: 1px solid #c9ced6;
+    border-radius: 4px;
+    text-decoration: none;
+    font: inherit;
+    font-size: 0.9rem;
+}
+
+.button-link:hover {
+    background: #d5d9e0;
 }

@@ -34,8 +34,7 @@ def create_cost_graph(vehicle1, vehicle2, results, filename="fuel_cost_compariso
                 f"${cost:,.2f}", ha="center", va="bottom")
     ax.set_ylim(0, max(costs) * 1.15)
 
-    ax.set_title(f"Annual Fuel Cost ({results['annual_miles']:,} mi/yr at "
-                 f"${results['fuel_price']:.2f}/gal)")
+    ax.set_title(f"Annual Fuel Cost ({results['annual_miles']:,} miles per year)")
     ax.set_ylabel("Annual Fuel Cost ($)")
     fig.tight_layout()
 

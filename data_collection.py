@@ -26,7 +26,7 @@ Saved comparison format (one row per comparison in the CSV)
         "vehicle1": <vehicle dictionary>,
         "vehicle2": <vehicle dictionary>,
         "annual_miles": 12000,
-        "fuel_price": 3.50,
+        "fuel_price": 3.50,   # or None to use current gas prices
     }
 """
 
@@ -138,7 +138,8 @@ def get_fuel_prices():
 
 def save_comparison(vehicle1, vehicle2, annual_miles, fuel_price):
     """Save a comparison to the CSV file."""
-    row = {"annual_miles": int(annual_miles), "fuel_price": float(fuel_price)}
+    # A blank fuel price means the comparison uses current gas prices.
+    row = {"annual_miles": int(annual_miles), "fuel_price": float(fuel_price) if fuel_price else ""}
     for name, vehicle in (("vehicle1", vehicle1), ("vehicle2", vehicle2)):
         for field in VEHICLE_FIELDS:
             row[f"{name}_{field}"] = vehicle[field]
@@ -178,7 +179,7 @@ def load_comparisons():
                     "vehicle1": _read_saved_vehicle(row, "vehicle1"),
                     "vehicle2": _read_saved_vehicle(row, "vehicle2"),
                     "annual_miles": int(row["annual_miles"]),
-                    "fuel_price": float(row["fuel_price"]),
+                    "fuel_price": float(row["fuel_price"]) if row["fuel_price"] else None,
                 }
                 comparisons.append(comparison)
 

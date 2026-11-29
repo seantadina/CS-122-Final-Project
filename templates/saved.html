@@ -32,7 +32,7 @@
                             </td>
                         {% endfor %}
                         <td>{{ "{:,}".format(comparison.annual_miles) }}</td>
-                        <td>${{ "%.2f"|format(comparison.fuel_price) }}</td>
+                        <td>{% if comparison.fuel_price %}${{ "%.2f"|format(comparison.fuel_price) }}{% else %}Current prices{% endif %}</td>
                     </tr>
                 {% endfor %}
             </tbody>

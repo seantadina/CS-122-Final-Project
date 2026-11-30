@@ -7,120 +7,59 @@
 
 ## Project Description
 
-Our project will be a Python application that compares the estimated fuel costs of two gasoline cars. It will collect vehicle information, fuel economy ratings, and fuel prices from the FuelEconomy.gov API. Users will select two cars and enter their expected annual mileage. The program will calculate each car’s estimated monthly and yearly fuel costs and show the potential savings. A graph will display the comparison to help users see which car would cost less to fuel.
+Our project is a Flask web app that compares the estimated fuel costs of two gasoline cars. It collects vehicle information, fuel economy ratings, and gasoline prices from FuelEconomy.gov. Enter your expected annual mileage to see monthly and yearly fuel costs, potential savings, and a bar graph of the annual costs.
 
-## Project Outline/Plan
+## Installation on macOS
 
-### Interface Plan (Tentative)
+You’ll need Python 3.9 or newer and an internet connection to load vehicle data and fuel prices.
 
-- We will use Flask to build a web interface with two pages (`index.html` and `results.html`).
-- The main page will allow users to select the two cars they want to compare by using dropdowns where they select the year, make, model, and configuration, then they enter their expected annual mileage. 
-- Fuel prices will be retrieved automatically from the API but sometimes prices vary per location so the user can optionally manually adjust the fuel price.  
-- The results page will then display each estimated monthly and yearly fuel costs, potential savings, and a comparison graph. Users can save these results to view them again later.
-
-
-### Data Collection and Storage Plan — Sean Tadina
-
-- We will use Python’s requests library to collect vehicle information and fuel prices from the FuelEconomy.gov API. 
-- We will save each selected car’s information, MPG ratings, fuel type, and comparison inputs in a CSV file.
-- We will also add options to load saved information and retrieve updated fuel prices.
-
-Data source: [FuelEconomy.gov Web Services](https://www.fueleconomy.gov/feg/ws/)
-
-### Data Analysis and Visualization Plan — Omar Yassin
-
-- We will use Pythoin to calculate the estimated monthly and yearly fuel costs of each car based on the combined MPG rating, annual mileage, and fuel price.
-- We will compare the results to see which car would ultimately cost less to fuel and calculate the potential savings in dollars and percentages.
-- We will use Matplotlib to create a bar graph comparing the annual fuel costs of both cars.
-- The graph will include labels, cost values, and vehicle info to make the differences easy to visualize.
-
-### Folder Structure & Branches (Tentative)
-
-Structure:
-```text
-CS-122-Final-Project/
-├── docs/
-│   └── final_project_description.pdf
-├── data/
-│   ├── .gitkeep
-│   └── comparisons.csv
-├── outputs/
-│   ├── graphs/
-│   │   └── fuel_cost_comparison.png
-│   └── comparison_results.csv
-├── templates/
-│   ├── index.html
-│   └── results.html
-├── static/
-│   └── style.css
-├── README.md
-├── .gitignore
-├── LICENSE
-├── requirements.txt
-├── app.py
-├── data_collection.py
-├── analysis.py
-└── visualization.py
-```
-
-Branches:
-```text
-main
-├── feature/interface
-├── feature/data-collection
-├── feature/cost-analysis
-└── feature/visualization
-```
-### Development Steps
-
-1. Test retrieving vehicle choices, MPG ratings, and fuel prices.
-2. Add CSV saving and loading.
-3. Build the vehicle selection and results windows.
-4. Add fuel cost calculations and the comparison graph.
-5. Connect the components and test different vehicles and inputs.
-6. Update the README with installation instructions and possible future improvements.
-
-## Installation
-
-Requires Python 3.9 or newer and an internet connection (vehicle data and fuel prices come from FuelEconomy.gov).
-
-1. Clone the repository and go into the project folder:
+1. Open Terminal and clone the repository. If you already cloned it, open that folder in Terminal and start with step 2.
 
    ```bash
    git clone https://github.com/seantadina/CS-122-Final-Project.git
    cd CS-122-Final-Project
    ```
 
-2. Create and activate a virtual environment:
+2. Create and activate a virtual environment.
 
    ```bash
    python3 -m venv .venv
-   source .venv/bin/activate        # macOS / Linux
-   .venv\Scripts\activate           # Windows
+   source .venv/bin/activate
    ```
 
-3. Install the required packages (Flask, requests, Matplotlib):
+3. Install Flask, requests, and Matplotlib.
 
    ```bash
-   pip install -r requirements.txt
+   python -m pip install -r requirements.txt
    ```
 
 ## Running the App
 
-With the virtual environment activated, start the app:
+Start the app with the virtual environment activated.
 
 ```bash
 python app.py
 ```
 
-Then open http://127.0.0.1:5001 in a browser.
+Open [the app on port 5001](http://127.0.0.1:5001) in your browser. Press **Ctrl+C** in Terminal to stop it.
 
-To use the app:
+## Using the App
 
-1. Choose the year, make, model, and configuration for both cars.
+1. Choose the year, make, model, and configuration for both gasoline cars.
 2. Enter your expected annual mileage.
-3. Optionally enter a fuel price per gallon (otherwise the current regular gas price is used).
+3. Leave the price blank to use the current price for each car’s fuel grade. Enter your own price per gallon to apply it to both cars.
 4. Click **Compare** to see monthly and yearly fuel costs, savings, and a comparison graph.
-5. Click **Save comparison** to keep it, and view saved comparisons from the home page.
+5. Click **Save comparison** to keep your selections. Open **View saved comparisons** from the home page and click **View** to run a saved comparison again. If you left the price blank, the app uses the current fuel prices when you reopen it.
 
-Press `Ctrl+C` in the terminal to stop the app.
+## Project Components
+
+- The Flask interface has a vehicle selection page, a results page, and a saved comparisons page.
+- `data_collection.py` retrieves vehicle details and gasoline prices. It also saves and loads comparisons in `data/comparisons.csv`. [FuelEconomy.gov Web Services](https://www.fueleconomy.gov/feg/ws/)
+- `analysis.py` divides annual mileage by combined MPG to estimate gallons used, then multiplies by each car’s price per gallon. It also calculates monthly costs and savings.
+- `visualization.py` uses Matplotlib to plot the annual costs and writes the chart to `outputs/graphs/`.
+
+## Future Improvements
+
+- Estimate fuel costs for a mix of city and highway driving.
+- Let users look up fuel prices for their area.
+- Store the fuel prices used at the time of a comparison so you can see the original estimate later.

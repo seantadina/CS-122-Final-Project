@@ -53,8 +53,16 @@ def configurations(year):
         return jsonify({"error": "Could not load vehicle configurations."}), 502
 
 
-def fuel_price_for(vehicle, prices):
-    """Return the price for the car's fuel type (regular, midgrade, or premium)."""
+# Electric cars are rated in MPGe, where 33.7 kWh counts as one gallon.
+KWH_PER_GALLON = 33.7
+
+
+def fuel_price_for(vehicle, prices, manual_price):
+    """Return the price per gallon (or gallon-equivalent) for the car's fuel type."""
+    if vehicle["fuel_type"] == "Electricity":
+        return prices["Electricity"] * KWH_PER_GALLON
+    if manual_price:
+        return float(manual_price)
     return prices.get(vehicle["fuel_type"], prices["Regular Gasoline"])
 
 
@@ -71,12 +79,9 @@ def results():
     try:
         vehicle1 = data_collection.get_vehicle(vehicle1_id)
         vehicle2 = data_collection.get_vehicle(vehicle2_id)
-        if manual_price:
-            price1 = price2 = float(manual_price)
-        else:
-            prices = data_collection.get_fuel_prices()
-            price1 = fuel_price_for(vehicle1, prices)
-            price2 = fuel_price_for(vehicle2, prices)
+        prices = data_collection.get_fuel_prices()
+        price1 = fuel_price_for(vehicle1, prices, manual_price)
+        price2 = fuel_price_for(vehicle2, prices, manual_price)
     except (RequestException, ParseError):
         return "Could not load vehicle data. Go back and try again.", 502
 
@@ -89,6 +94,7 @@ def results():
         vehicle2=vehicle2,
         results=results,
         manual_price=manual_price,
+        kwh_per_gallon=KWH_PER_GALLON,
     )
 
 
